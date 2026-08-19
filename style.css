@@ -1,12 +1,14 @@
+Claro. Reemplaza todo tu style.css con esto:
+
 /* Estilos base del Sistema de Inscripción Escolar
    TODO (rama feature-estilo): ajustar la paleta de colores de este archivo
    (variables :root abajo) sin romper el resto del diseño. */
 
 :root {
-  --color-primario: #2c3e50;
-  --color-secundario: #ecf0f1;
-  --color-acento: #2980b9;
-  --color-texto: #2c3e50;
+  --color-primario: #123c69;
+  --color-secundario: #eef5fb;
+  --color-acento: #1e6aa8;
+  --color-texto: #263238;
 }
 
 * {
@@ -62,7 +64,7 @@ section {
   border-radius: 6px;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 form label {
@@ -71,7 +73,8 @@ form label {
   font-weight: bold;
 }
 
-form input, form textarea {
+form input,
+form textarea {
   width: 100%;
   padding: 0.5rem;
   margin-top: 0.25rem;
