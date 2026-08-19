@@ -1,14 +1,11 @@
-Claro. Reemplaza todo tu style.css con esto:
-
-/* Estilos base del Sistema de Inscripción Escolar
-   TODO (rama feature-estilo): ajustar la paleta de colores de este archivo
-   (variables :root abajo) sin romper el resto del diseño. */
+/* Estilos del Sistema de Inscripción Escolar
+   Rama: feature-estilo */
 
 :root {
-  --color-primario: #123c69;
-  --color-secundario: #eef5fb;
-  --color-acento: #1e6aa8;
-  --color-texto: #263238;
+  --color-primario: #4a148c;
+  --color-secundario: #f7f2fa;
+  --color-acento: #e91e63;
+  --color-texto: #2d2438;
 }
 
 * {
@@ -22,79 +19,193 @@ body {
   background-color: var(--color-secundario);
 }
 
+/* ENCABEZADO */
+
 header {
-  background-color: var(--color-primario);
+  background: linear-gradient(135deg, #4a148c, #7b1fa2);
   color: white;
-  padding: 1.5rem;
+  padding: 2.5rem 1.5rem;
   text-align: center;
 }
 
-header .tagline {
-  margin: 0.25rem 0 0;
-  font-size: 0.9rem;
-  opacity: 0.85;
+header h1 {
+  margin: 0;
+  font-size: 2.3rem;
 }
 
+header .tagline {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* NAVEGACIÓN */
+
 nav {
-  background-color: var(--color-acento);
+  background-color: #2a0a3d;
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  padding: 0.75rem;
+  gap: 2rem;
+  padding: 1rem;
 }
 
 nav a {
   color: white;
   text-decoration: none;
   font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: 0.3s;
 }
 
 nav a:hover {
-  text-decoration: underline;
+  background-color: var(--color-acento);
+  text-decoration: none;
 }
 
+/* CONTENIDO */
+
 main {
-  max-width: 800px;
-  margin: 2rem auto;
+  max-width: 1000px;
+  margin: 2.5rem auto;
   padding: 0 1rem;
 }
 
 section {
   background: white;
-  border-radius: 6px;
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  padding: 1.8rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 5px 18px rgba(74, 20, 140, 0.12);
+  border-top: 4px solid var(--color-acento);
 }
+
+section h2 {
+  color: var(--color-primario);
+  margin-top: 0;
+}
+
+/* TABLA */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+thead {
+  background-color: var(--color-primario);
+  color: white;
+}
+
+th,
+td {
+  padding: 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #eadff0;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf7fc;
+}
+
+tbody tr:hover {
+  background-color: #fce4ec;
+}
+
+/* FORMULARIO */
 
 form label {
   display: block;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
   font-weight: bold;
+  color: var(--color-primario);
 }
 
 form input,
 form textarea {
   width: 100%;
-  padding: 0.5rem;
-  margin-top: 0.25rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 0.75rem;
+  border: 2px solid #ddd0e5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #fcfaff;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+}
+
+form textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
 form button {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   background-color: var(--color-acento);
   color: white;
   border: none;
-  padding: 0.6rem 1.2rem;
-  border-radius: 4px;
+  padding: 0.75rem 1.8rem;
+  border-radius: 25px;
   cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: 0.3s;
 }
 
+form button:hover {
+  background-color: var(--color-primario);
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
 footer {
+  background-color: #2a0a3d;
   text-align: center;
-  padding: 1rem;
+  padding: 1.5rem;
   font-size: 0.85rem;
-  color: #666;
+  color: #eee;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    width: 80%;
+    text-align: center;
+  }
+
+  main {
+    margin-top: 1.5rem;
+  }
+
+  section {
+    padding: 1.2rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th,
+  td {
+    padding: 0.6rem;
+  }
 }
